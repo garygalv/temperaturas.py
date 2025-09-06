@@ -1,0 +1,52 @@
+# Tarea: Registro de Temperaturas Diarias con Matriz 3D
+
+# Definir la matriz 3D con datos de temperatura.
+# La estructura es: [semana][ciudad][día]
+# Ejemplo con 2 semanas, 3 ciudades y 7 días a la semana.
+
+temperaturas = [
+    # Semana 1
+    [
+        # Temperaturas de la Ciudad A
+        [20, 22, 21, 23, 25, 24, 26],
+        # Temperaturas de la Ciudad B
+        [15, 16, 14, 17, 18, 19, 20],
+        # Temperaturas de la Ciudad C
+        [28, 27, 29, 30, 31, 29, 28]
+    ],
+    # Semana 2
+    [
+        # Temperaturas de la Ciudad A
+        [19, 21, 20, 22, 24, 23, 25],
+        # Temperaturas de la Ciudad B
+        [14, 15, 13, 16, 17, 18, 19],
+        # Temperaturas de la Ciudad C
+        [27, 26, 28, 29, 30, 28, 27]
+    ]
+]
+
+# Nombres de las ciudades para una salida más clara
+ciudades = ["Quito", "Guayaquil", "Cuenca"]
+
+print("Calculando el promedio de temperaturas por ciudad y semana...\n")
+
+# Bucle anidado para iterar sobre la matriz 3D
+# Bucle 1: Iterar sobre cada semana
+for i in range(len(temperaturas)):
+    print(f"--- Promedios para la Semana {i + 1} ---")
+    
+    # Bucle 2: Iterar sobre cada ciudad
+    for j in range(len(temperaturas[i])):
+        
+        # Bucle 3: Sumar las temperaturas de cada día para la ciudad actual
+        suma_total = 0
+        for k in range(len(temperaturas[i][j])):
+            suma_total += temperaturas[i][j][k]
+        
+        # Calcular el promedio de la semana
+        promedio = suma_total / len(temperaturas[i][j])
+        
+        # Mostrar el resultado
+        print(f"El promedio para {ciudades[j]} es de: {promedio:.2f}°C")
+    
+    print("\n")
